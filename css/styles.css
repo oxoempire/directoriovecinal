@@ -1,0 +1,284 @@
+/* --- VARIABLES Y RESET --- */
+:root {
+    --primary: #e74c3c;
+    --primary-hover: #c0392b;
+    --whatsapp: #25d366;
+    --whatsapp-hover: #1eb954;
+    --text-dark: #2c3e50;
+    --text-light: #777;
+    --bg-light: #f4f7f6;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: var(--bg-light); 
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- HERO & BUSCADOR --- */
+.hero { 
+    height: 100vh; 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: hidden; 
+    transition: height 0.6s var(--transition); 
+    margin-bottom: 40px;
+}
+
+.hero.min { height: 45vh; }
+
+.hero::before { 
+    content: ""; 
+    position: absolute; 
+    inset: 0; 
+    background: url('../assets/background.png') center/cover no-repeat; 
+    filter: blur(4px) brightness(0.5); 
+    z-index: -1; 
+    transform: scale(1.1); 
+}
+
+.search-box { 
+    text-align: center; 
+    color: white; 
+    width: 90%; 
+    max-width: 800px; 
+    z-index: 10; 
+}
+
+.search-box h1 { font-size: 2.5rem; margin-bottom: 30px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+
+.search-form { 
+    display: flex; 
+    background: white; 
+    border-radius: 50px; 
+    padding: 8px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4); 
+}
+
+.search-select { 
+    border: none; 
+    background: #f8f9fa; 
+    padding: 0 20px; 
+    border-radius: 40px 0 0 40px;
+    font-weight: 600; 
+    outline: none; 
+    color: var(--text-dark);
+}
+
+.search-form input { 
+    flex: 1; 
+    border: none; 
+    padding: 15px 25px; 
+    outline: none; 
+    font-size: 1rem; 
+}
+
+.search-form button { 
+    padding: 0 30px; 
+    border: none; 
+    background: var(--primary); 
+    color: white; 
+    border-radius: 40px;
+    cursor: pointer; 
+    transition: 0.2s;
+}
+
+.search-form button:hover { background: var(--primary-hover); }
+
+/* --- GRID DE RESULTADOS --- */
+.container { 
+    max-width: 1200px; 
+    margin: -80px auto 60px; 
+    padding: 0 20px; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 25px; 
+    position: relative;
+    z-index: 20;
+}
+
+/* --- TARJETAS (CARDS) --- */
+.card { 
+    background: var(--white); 
+    padding: 25px; 
+    border-radius: 20px; 
+    box-shadow: var(--shadow); 
+    display: flex; 
+    flex-direction: column; 
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.badge { 
+    background: #fff5f5; 
+    color: var(--primary); 
+    padding: 4px 10px; 
+    border-radius: 6px; 
+    font-size: 0.7rem; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    border: 1px solid #fed7d7;
+}
+
+.card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text-dark); }
+
+/* Truncado a 2 líneas */
+.line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    min-height: 3.2em;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.btn-ver-mas {
+    background: #f1f3f5;
+    border: none;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-bottom: 15px;
+}
+
+.info-extra { margin-top: auto; padding-top: 15px; border-top: 1px solid #f1f3f5; }
+.info-extra p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+.info-extra i { color: var(--primary); width: 16px; }
+
+.redes-row { display: flex; gap: 12px; margin: 15px 0; }
+.red-icon { color: #cbd5e0; font-size: 1.25rem; transition: 0.2s; }
+.red-icon:hover { color: var(--primary); }
+
+.btn-ws { 
+    background: var(--whatsapp); 
+    color: white; 
+    text-align: center; 
+    padding: 12px; 
+    border-radius: 12px; 
+    text-decoration: none; 
+    font-weight: 700; 
+    display: block;
+    transition: 0.2s;
+}
+.btn-ws:hover { background: var(--whatsapp-hover); transform: scale(1.02); }
+
+/* --- MODAL (DIALOG) --- */
+.modal-detalle { 
+    border: none; 
+    border-radius: 24px; 
+    width: 90%; 
+    max-width: 500px; 
+    margin: auto;
+}
+
+.modal-detalle::backdrop { 
+    background: rgba(15, 23, 42, 0.8); 
+    backdrop-filter: blur(6px); 
+}
+
+.modal-content { 
+    padding: 40px; 
+    position: relative; 
+    animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+}
+
+@keyframes zoomIn { 
+    from { opacity: 0; transform: scale(0.85); } 
+    to { opacity: 1; transform: scale(1); } 
+}
+
+.btn-close { 
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    border: none; 
+    background: #f1f3f5; 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    font-size: 1.2rem;
+}
+
+.badge-modal { color: var(--primary); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.desc-full { margin: 20px 0; font-size: 1.05rem; color: #4a5568; line-height: 1.7; }
+
+/* --- ESTADOS VACÍOS --- */
+.no-results { 
+    grid-column: 1 / -1; 
+    text-align: center; 
+    padding: 60px 20px; 
+    background: white; 
+    border-radius: 20px; 
+}
+.no-results i { font-size: 4rem; color: #cbd5e0; margin-bottom: 20px; }
+.btn-contact { 
+    display: inline-block; 
+    background: var(--primary); 
+    color: white; 
+    padding: 12px 25px; 
+    border-radius: 30px; 
+    text-decoration: none; 
+    margin-top: 20px; 
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .hero.min { height: 40vh; }
+    .search-form { flex-direction: column; border-radius: 20px; }
+    .search-select { border-radius: 20px 20px 0 0; padding: 15px; width: 100%; max-width: none; }
+    .search-form button { border-radius: 0 0 20px 20px; padding: 15px; }
+    .container { margin-top: -40px; }
+}
+
+.hidden { display: none; }
+.aviso-admin { font-size: 0.8rem; background: #fff3cd; color: #856404; padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #ffeeba; }
+.comentario-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+.comentario-item strong { display: block; font-size: 0.9rem; }
+
+/* --- SISTEMA DE CALIFICACIÓN (ESTRELLAS) --- */
+.rating-input {
+    display: flex;
+    flex-direction: row-reverse; /* Importante para que el selector ~ pinte hacia atrás */
+    justify-content: flex-end;
+    margin: 10px 0;
+}
+
+.rating-input input[type="radio"] {
+    display: none !important; /* Forzamos desaparición del radio button */
+}
+
+.rating-input label {
+    font-size: 2.5rem;
+    color: #ddd; /* Gris claro por defecto */
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0 2px;
+}
+
+/* Lógica: Cuando un radio se marca, pinta su label y todos los labels que le siguen (en el DOM) */
+/* Como usamos row-reverse, visualmente se pintan los anteriores */
+.rating-input input[type="radio"]:checked ~ label,
+.rating-input label:hover,
+.rating-input label:hover ~ label {
+    color: #f1c40f !important; /* Dorado brillante */
+}
+
+.hidden { display: none; }

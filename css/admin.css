@@ -1,0 +1,285 @@
+/* --- VARIABLES Y RESET --- */
+:root {
+    --primary: #3498db;
+    --secondary: #2c3e50;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --bg: #f4f7f6;
+    --white: #ffffff;
+    --border: #e1e8ed;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    display: flex;
+}
+
+/* --- SIDEBAR IZQUIERDO --- */
+.sidebar {
+    width: 250px;
+    background-color: var(--secondary);
+    height: 100vh;
+    color: white;
+    position: fixed;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #3e5871;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.sidebar a {
+    display: block;
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #34495e;
+    color: white;
+}
+
+.sidebar i { margin-right: 10px; width: 20px; }
+
+.logout-link { margin-top: 30px; color: #ff7675 !important; border-top: 1px solid #3e5871; padding-top: 20px !important; }
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+    margin-left: 250px;
+    padding: 40px;
+    width: calc(100% - 250px);
+}
+
+.main-content h1 {
+    margin-top: 0;
+    color: var(--secondary);
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+/* Grid para separar Formulario de Tablas */
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- TARJETAS (CARDS) --- */
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--bg);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--secondary);
+}
+
+/* --- FORMULARIOS --- */
+label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+input[type="text"], 
+input[type="url"], 
+input[type="password"],
+textarea, 
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* --- BOTÓN VISIBILIDAD (SWITCH) --- */
+.status-box {
+    background: #f9fbfd;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.switch-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+.switch-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* --- CHECKBOXES DE RUBROS --- */
+.checkbox-container {
+    background: #f9fbfd;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.check-item {
+    font-weight: normal;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+}
+
+.check-item input { margin-right: 8px; }
+
+/* --- REDES SOCIALES DINÁMICAS --- */
+.red-input {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-add-red {
+    background: #ebf5fb;
+    color: var(--primary);
+    border: 1px dashed var(--primary);
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 5px;
+    transition: 0.2s;
+}
+
+.btn-add-red:hover { background: #d6eaf8; }
+
+/* --- TABLAS --- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    text-align: left;
+    background: #f8f9fa;
+    padding: 12px;
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.admin-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--bg);
+    font-size: 0.9rem;
+}
+
+/* --- BOTONES --- */
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-blue { background: var(--primary); color: white; }
+.btn-blue:hover { background: #2980b9; }
+
+.btn-green { background: var(--success); color: white; border: none; padding: 10px 15px; }
+.btn-green:hover { background: #27ae60; }
+
+.btn-cancel {
+    color: #95a5a6;
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 0.9rem;
+}
+
+.form-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--bg);
+}
+
+/* --- UTILIDADES DE TEXTO --- */
+.text-blue { color: var(--primary); text-decoration: none; font-weight: bold; }
+.text-red { color: var(--danger); text-decoration: none; margin-left: 10px; }
+.text-green { color: var(--success); font-weight: bold; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .admin-grid { grid-template-columns: 1fr; }
+    .main-content { margin-left: 0; width: 100%; }
+    .sidebar { display: none; } /* En móvil se recomienda un menú hamburguesa */
+}
+
+/* Ajustes para la tabla de comentarios */
+.admin-table td .btn-green {
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+}
+
+.admin-table td .text-red {
+    font-size: 1.1rem;
+    vertical-align: middle;
+}

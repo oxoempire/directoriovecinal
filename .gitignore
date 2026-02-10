@@ -1,0 +1,13 @@
+# Configuración local generada por el instalador
+includes/config.php
+
+# Archivos de sistema y logs
+.DS_Store
+Thumbs.db
+error_log
+*.log
+
+# Entornos de desarrollo
+.vscode/
+.idea/
+nbproject/
