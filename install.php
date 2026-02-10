@@ -7,8 +7,77 @@ $success = '';
 $step = isset($_GET['step']) ? (int)$_GET['step'] : 1;
 
 // Si ya existe config, advertir (aunque permitimos reinstalar si el usuario quiere)
+// Si ya existe config, BLOQUEAR la instalación para evitar sobrescritura accidental o maliciosa
 $configFile = __DIR__ . '/includes/config.php';
 $isInstalled = file_exists($configFile);
+
+if ($isInstalled) {
+    // Si el usuario intenta acceder al instalador y YA está instalado
+?>
+    <!DOCTYPE html>
+    <html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Instalación Bloqueada</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <style>
+            body {
+                font-family: 'Outfit', sans-serif;
+                background: #f3f4f6;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+                margin: 0;
+            }
+
+            .card {
+                background: white;
+                padding: 40px;
+                border-radius: 15px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                max-width: 400px;
+                text-align: center;
+            }
+
+            h1 {
+                color: #e74c3c;
+                margin-top: 0;
+            }
+
+            p {
+                color: #555;
+                line-height: 1.6;
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 12px 24px;
+                background: #3498db;
+                color: white;
+                text-decoration: none;
+                border-radius: 8px;
+                margin-top: 20px;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="card">
+            <h1>Sistema ya Instalado</h1>
+            <p>Se ha detectado una configuración existente.</p>
+            <p>Por seguridad, el instalador está bloqueado. Si necesitas reinstalar, elimina manualmente el fichero <code>includes/config.php</code> de tu servidor.</p>
+            <a href="index.php" class="btn">Ir al Inicio</a>
+        </div>
+    </body>
+
+    </html>
+<?php
+    exit; // Detener ejecución del script aquí
+}
 
 if ($step === 1 && isset($_POST['start'])) {
     header("Location: install.php?step=2");
